@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for Prabeshika</title>
+    <!-- Google Fonts for Elegance -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --bg: #fff0f3;
+            --text: #590d22;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; color: var(--primary); margin-bottom: 1rem; }
+        p { font-size: 1.1rem; line-height: 1.6; max-width: 600px; opacity: 0.8; }
+
+        /* Story Cards (Glassmorphism) */
+        .card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(255, 77, 109, 0.1);
+            margin: 2rem 0;
+            max-width: 700px;
+            transition: transform 0.3s ease;
+        }
+
+        .highlight { color: var(--primary); font-weight: 500; }
+
+        /* Proposal Section */
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn { background: var(--primary); color: white; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4); }
+        #yesBtn:hover { transform: scale(1.1); }
+
+        #noBtn { background: #eee; color: #666; position: absolute; left: 140px; }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            color: var(--primary);
+            font-size: 20px;
+            pointer-events: none;
+            animation: float 4s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .success-msg { display: none; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts -->
+    <div id="hearts-container"></div>
+
+    <!-- 1. Intro -->
+    <section>
+        <p>Hey Prabeshika,</p>
+        <h1>I have a confession...</h1>
+        <p>Scroll down. I want to show you something.</p>
+    </section>
+
+    <!-- 2. The Backstory -->
+    <section>
+        <div class="card">
+            <h2 style="margin-bottom:1rem">It started in Class 10.</h2>
+            <p>While the rest of the class was worried about <span class="highlight">SEE board exams</span>, 
+            I was busy trying to find the courage to talk to you. You were always so effortless, and I... 
+            well, I was just <span class="highlight">Nishal</span>, the guy who could never find the right words.</p>
+        </div>
+    </section>
+
+    <!-- 3. The Truth -->
+    <section>
+        <div class="card">
+            <h2 style="margin-bottom:1rem">Why now?</h2>
+            <p>I’ve carried this since those school hallways. I didn't dare to speak then because I was afraid of losing the chance to even be near you. 
+            But keeping it a secret is harder than the fear of saying it out loud.</p>
+        </div>
+    </section>
+
+    <!-- 4. The Question -->
+    <section id="proposal-section">
+        <h1>Prabeshika...</h1>
+        <p style="margin-bottom: 2rem;">I've loved you since the beginning, and I don't want to spend another day not telling you.</p>
+        
+        <div id="proposal-box">
+            <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem;">Will you be mine?</h2>
+            <div class="btn-container" id="btn-container">
+                <button id="yesBtn">YES</button>
+                <button id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <div class="success-msg" id="success-msg">
+            <h1>Yay! ❤️</h1>
+            <p>You just made Nishal the happiest person alive.<br>I'll call you in 5 minutes!</p>
+        </div>
+    </section>
+
+    <script>
+        // 1. Floating Hearts Effect
+        const heartsContainer = document.getElementById('hearts-container');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        // 2. Runaway "No" Button
+        const noBtn = document.getElementById('noBtn');
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // 3. Success Interaction
+        const yesBtn = document.getElementById('yesBtn');
+        const proposalBox = document.getElementById('proposal-box');
+        const successMsg = document.getElementById('success-msg');
+
+        yesBtn.addEventListener('click', () => {
+            proposalBox.style.display = 'none';
+            successMsg.style.display = 'block';
+            
+            // Confetti Explosion
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ff758f', '#ffb3c1']
+            });
+        });
+    </script>
+</body>
+</html>
